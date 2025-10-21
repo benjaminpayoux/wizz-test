@@ -14,6 +14,32 @@ app.get('/api/games', (req, res) => db.Game.findAll()
     return res.send(err);
   }));
 
+app.post("/api/games/search", (req, res) => {
+  console.log("Searching for games", req.body);
+  const { name, platform } = req.body;
+
+  const where = {};
+
+  if (platform && platform.trim()) {
+    where.platform = platform.trim();
+  }
+
+  if (name && name.trim()) {
+    where.name = {
+      [db.Sequelize.Op.like]: `%${name.trim()}%`,
+    };
+  }
+
+  return db.Game.findAll({
+    where,
+  })
+    .then((games) => res.send(games))
+    .catch((err) => {
+      console.log("***There was an error searching games", JSON.stringify(err));
+      return res.status(400).send(err);
+    });
+});
+
 app.post('/api/games', (req, res) => {
   const { publisherId, name, platform, storeId, bundleId, appVersion, isPublished } = req.body;
   return db.Game.create({ publisherId, name, platform, storeId, bundleId, appVersion, isPublished })

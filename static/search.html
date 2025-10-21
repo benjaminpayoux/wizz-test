@@ -27,6 +27,9 @@
   </section>
   <section class="section section-container" style="padding-top: 24px; padding-bottom: 5px;">
     <h2 class="title">Games</h2>
+    <div v-if="games.length === 0">
+      <p>No games found</p>
+    </div>
     <game v-for="(game, index) in games"
           :key="`game.name-${index}`"
           :game="game"
