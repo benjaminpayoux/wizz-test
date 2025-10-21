@@ -1,6 +1,7 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const db = require('./models');
+const { populateGames } = require('./services/game');
 
 const app = express();
 
@@ -14,7 +15,17 @@ app.get('/api/games', (req, res) => db.Game.findAll()
     return res.send(err);
   }));
 
-app.post("/api/games/search", (req, res) => {
+app.post('/api/games/populate', async (req, res) => {
+  try {
+    const result = await populateGames(db);
+    res.send(result);
+  } catch (err) {
+    console.log('There was an error populating games', JSON.stringify(err));
+    res.status(400).send(err);
+  }
+});
+
+app.post('/api/games/search', (req, res) => {
   const { name, platform } = req.body;
 
   const where = {};

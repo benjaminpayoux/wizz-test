@@ -26,7 +26,10 @@
       </div>
     </section>
     <section class="section section-container" style="padding-top: 24px; padding-bottom: 5px;">
-        <h2 class="title">Games</h2>
+        <div>
+          <h2 class="title">Games</h2>
+          <button class="button is-success" @click="populateGames">Populate Games</button>
+        </div>
         <div v-if="games.length === 0">
           <p>No games found</p>
         </div>
@@ -256,6 +259,12 @@
         return axios.post(`${this.apiURL}/search`, search)
           .then((response) => {
             this.games = response.data
+          })
+      },
+      populateGames () {
+        return axios.post(`${this.apiURL}/populate`)
+          .then((response) => {
+            this.searchGames({ name: '', platform: '' })
           })
       }
     },
