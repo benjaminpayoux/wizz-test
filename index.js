@@ -15,7 +15,6 @@ app.get('/api/games', (req, res) => db.Game.findAll()
   }));
 
 app.post("/api/games/search", (req, res) => {
-  console.log("Searching for games", req.body);
   const { name, platform } = req.body;
 
   const where = {};
